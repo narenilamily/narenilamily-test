@@ -1,0 +1,15 @@
+title: "Naren ilamily"
+tagline: "Story ★ Satire ★ Culture ★ Entertainment"
+url: "https://narenilamily.github.io"
+baseurl: "/narenilamily-test"
+facebook_page: ""
+
+collections:
+  videos_ne:
+    output: true
+  videos_en:
+    output: true
+  literature_ne:
+    output: true
+  literature_en:
+    output: true
