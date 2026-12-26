@@ -13,3 +13,11 @@ collections:
     output: true
   literature_en:
     output: true
+  comedy_ne:
+    output: true
+  comedy_en:
+    output: true
+  projects_ne:
+    output: true
+  projects_en:
+    output: true
