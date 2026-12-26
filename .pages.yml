@@ -48,3 +48,25 @@ content:
       - { name: date, label: Date, type: date }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: Article, type: rich-text }
+  - name: comedy_ne
+    label: हास्यव्यङ्ग्य - नेपाली
+    type: collection
+    path: _comedy_ne
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: शीर्षक, type: string, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: video_url, label: भिडियो लिंक, type: string }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: विवरण, type: rich-text }
+
+  - name: projects_ne
+    label: परियोजना - नेपाली
+    type: collection
+    path: _projects_ne
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: शीर्षक, type: string, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: विवरण, type: rich-text }
