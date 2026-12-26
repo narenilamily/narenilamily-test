@@ -72,4 +72,13 @@ document.querySelectorAll('main h2').forEach(function(h,i){
 nav.querySelector('button').onclick=function(){nav.classList.toggle('open')};
 </script>
 </body>
+  <script>
+(function(){
+var l=document.querySelector('header a');
+var br=l.nextElementSibling;
+if(br&&br.tagName==='BR')br.remove();
+l.style.cssText='display:block;position:absolute;left:16px;top:12px;color:#f5b800;font-size:18px;padding:0';
+document.getElementById('menu').appendChild(l);
+})();
+</script>
 </html>
