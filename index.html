@@ -47,6 +47,21 @@ article{border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:12px
 {{ a.content }}
 </article>
 {% endfor %}
+  <h2>हास्यव्यङ्ग्य</h2>
+{% for c in site.comedy_ne reversed %}
+<article>
+<h3>{{ c.title }}</h3>
+{{ c.content }}
+{% if c.video_url %}<a class="btn" href="{{ c.video_url }}">Facebook मा हेर्नुहोस्</a>{% endif %}
+</article>
+{% endfor %}
+<h2>सिर्जनात्मक परियोजना</h2>
+{% for p in site.projects_ne reversed %}
+<article>
+<h3>{{ p.title }}</h3>
+{{ p.content }}
+</article>
+{% endfor %}
   <h2>सम्पर्क</h2>
 <article style="text-align:center">
 <p>नयाँ सिर्जनाका लागि Facebook मा जोडिनुहोस्।</p>
