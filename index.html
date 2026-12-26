@@ -71,5 +71,21 @@ document.querySelectorAll('main h2').forEach(function(h,i){
 });
 document.body.insertBefore(nav,document.querySelector('main'));
 </script>
+  <style>
+#menu{flex-direction:column;flex-wrap:nowrap}
+#menu button{align-self:flex-end;background:none;border:0;color:#fff;font-size:28px;padding:0 12px}
+#menu a{display:none;text-align:center;padding:10px}
+#menu.open a{display:block}
+</style>
+<script>
+var b=document.createElement('button');
+b.textContent='☰';
+b.setAttribute('aria-label','Menu');
+nav.prepend(b);
+b.onclick=function(){nav.classList.toggle('open')};
+nav.querySelectorAll('a').forEach(function(a){
+  a.onclick=function(){nav.classList.remove('open')};
+});
+</script>
 </body>
 </html>
