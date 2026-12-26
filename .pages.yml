@@ -1,0 +1,50 @@
+media:
+  input: assets/uploads
+  output: /narenilamily-test/assets/uploads
+
+content:
+  - name: videos_ne
+    label: भिडियो - नेपाली
+    type: collection
+    path: _videos_ne
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: शीर्षक, type: string, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: video_url, label: भिडियो लिंक, type: string }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: विवरण, type: rich-text }
+
+  - name: videos_en
+    label: Videos - English
+    type: collection
+    path: _videos_en
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - { name: video_url, label: Video link, type: string }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: Description, type: rich-text }
+
+  - name: literature_ne
+    label: लेख - नेपाली
+    type: collection
+    path: _literature_ne
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: शीर्षक, type: string, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: लेख, type: rich-text }
+
+  - name: literature_en
+    label: Articles - English
+    type: collection
+    path: _literature_en
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: Article, type: rich-text }
