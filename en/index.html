@@ -1,0 +1,75 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ site.title }}</title>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:sans-serif;color:#222;background:#fff;line-height:1.6}
+header{background:#0b3d91;color:#fff;text-align:center;padding:24px 12px;border-bottom:6px solid #f5b800}
+header a{color:#f5b800}
+nav{position:sticky;top:0;background:#0b3d91;text-align:right;border-bottom:3px solid #f5b800}
+nav button{background:none;border:0;color:#fff;font-size:28px;padding:4px 20px}
+nav a{display:none;color:#fff;text-align:center;text-decoration:none;padding:10px}
+nav.open a{display:block}
+main{max-width:640px;margin:auto;padding:16px}
+h2{color:#c8102e;border-bottom:2px solid #f5b800;scroll-margin-top:70px}
+article{border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:12px}
+.btn{display:inline-block;background:#c8102e;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<a href="{{ '/' | relative_url }}">नेपाली</a><br>
+<img src="{{ '/assets/uploads/file_00000000bfec8211a0e442e5336bcff6.png' | relative_url }}" alt="Official logo" style="width:80%;max-width:320px">
+<h1>{{ site.title }}</h1>
+<p>{{ site.tagline }}</p>
+</header>
+<nav id="menu"><button aria-label="Menu">☰</button></nav>
+<main>
+<h2>About Me</h2>
+<article style="text-align:center">
+<img src="{{ '/assets/uploads/file_00000000f65c9211b0ece8b5081a521a.webp' | relative_url }}" alt="Naren ilamily" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #f5b800">
+<p>Hello! I am Naren ilamily, an independent creator interested in literature, art, culture and social issues.</p>
+<p>I express my ideas through satire, stories, videos and other creative forms, aiming to entertain while reflecting society, culture and life.</p>
+<p>This website is a digital archive of my old and new work. Welcome to my creative world!</p>
+</article>
+<h2>Videos</h2>
+{% for v in site.videos_en reversed %}
+<article><h3>{{ v.title }}</h3>{{ v.content }}{% if v.video_url %}<a class="btn" href="{{ v.video_url }}">Watch on Facebook</a>{% endif %}</article>
+{% endfor %}
+<h2>Literature & Articles</h2>
+{% for a in site.literature_en reversed %}
+<article><h3>{{ a.title }}</h3>{{ a.content }}</article>
+{% endfor %}
+<h2>Comedy & Satire</h2>
+{% for c in site.comedy_en reversed %}
+<article><h3>{{ c.title }}</h3>{{ c.content }}{% if c.video_url %}<a class="btn" href="{{ c.video_url }}">Watch on Facebook</a>{% endif %}</article>
+{% endfor %}
+<h2>Creative Projects</h2>
+{% for p in site.projects_en reversed %}
+<article><h3>{{ p.title }}</h3>{{ p.content }}</article>
+{% endfor %}
+<h2>Contact</h2>
+<article style="text-align:center">
+<a class="btn" href="https://www.facebook.com/narenilamily">Follow on Facebook</a>
+</article>
+</main>
+<script>
+var nav=document.getElementById('menu');
+document.querySelectorAll('main h2').forEach(function(h,i){
+  h.id='s'+i;
+  var a=document.createElement('a');
+  a.href='#s'+i;
+  a.textContent=h.textContent;
+  a.onclick=function(){nav.classList.remove('open')};
+  nav.appendChild(a);
+});
+nav.querySelector('button').onclick=function(){nav.classList.toggle('open')};
+</script>
+</body>
+</html>
