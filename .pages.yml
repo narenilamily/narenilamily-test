@@ -1,6 +1,6 @@
 media:
   input: assets/uploads
-  output: /narenilamily-test/assets/uploads
+  output: /assets/uploads
 
 content:
   - name: videos_ne
