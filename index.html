@@ -1,0 +1,42 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ site.title }}</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff;color:#222;line-height:1.6}
+header{background:#0b3d91;color:#fff;text-align:center;padding:24px 12px;border-bottom:6px solid #f5b800}
+main{max-width:640px;margin:auto;padding:16px}
+h2{color:#c8102e;border-bottom:2px solid #f5b800}
+article{border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:12px}
+.btn{display:inline-block;background:#c8102e;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>{{ site.title }}</h1>
+<p>{{ site.tagline }}</p>
+</header>
+<main>
+<h2>भिडियो</h2>
+{% for v in site.videos_ne reversed %}
+<article>
+<h3>{{ v.title }}</h3>
+{{ v.content }}
+{% if v.video_url %}<a class="btn" href="{{ v.video_url }}">Facebook मा हेर्नुहोस्</a>{% endif %}
+</article>
+{% endfor %}
+<h2>साहित्य र लेख</h2>
+{% for a in site.literature_ne reversed %}
+<article>
+<h3>{{ a.title }}</h3>
+{{ a.content }}
+</article>
+{% endfor %}
+</main>
+</body>
+</html>
