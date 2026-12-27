@@ -92,3 +92,14 @@ content:
       - { name: date, label: Date, type: date }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: Description, type: rich-text }
+  - name: photos
+    label: तस्बिर संग्रह
+    type: collection
+    path: _photos
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: विवरण (नेपाली), type: string, required: true }
+      - { name: title_en, label: Caption (English), type: string }
+      - { name: image, label: तस्बिर, type: image, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: published, label: Published, type: boolean, default: false }
