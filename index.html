@@ -108,6 +108,20 @@ nav.querySelectorAll('a').forEach(function(a){
   a.onclick=function(){nav.classList.remove('open')};
 });
 </script>
+  <script>
+(function(){
+var d={
+{% for c in site.collections %}{% for x in c.docs %}{% if x.date %}{{ x.title | strip | jsonify }}:{{ x.date | date: "%Y-%m-%d" | jsonify }},{% endif %}{% endfor %}{% endfor %}
+};
+var lang=document.documentElement.lang==='ne'?'ne-NP-u-ca-gregory':'en-GB';
+document.querySelectorAll('main article h3').forEach(function(h){
+  var v=d[h.textContent.trim()];
+  if(!v)return;
+  var t=new Date(v+'T12:00:00').toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'});
+  h.insertAdjacentHTML('afterend','<small style="display:block;color:#777;margin:-8px 0 10px">📅 '+t+'</small>');
+});
+})();
+</script>
 </body>
   <script>
 (function(){
