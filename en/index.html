@@ -122,6 +122,28 @@ document.body.appendChild(f);
 })();
 </script>
   https://github.com/narenilamily/narenilamily.github.io/edit/main/en/index.html
+<script>
+(function(){
+var d={
+{% for c in site.collections %}{% unless c.label contains 'videos' or c.label contains 'comedy' or c.label == 'photos' %}{% for x in c.docs %}{{ x.title | strip | jsonify }}:[{{ x.url | relative_url | jsonify }},{{ x.image | jsonify }}],{% endfor %}{% endunless %}{% endfor %}
+};
+document.querySelectorAll('main article h3').forEach(function(h){
+  var v=d[h.textContent.trim()];
+  if(!v)return;
+  var box=h.parentNode;
+  if(v[1]){
+    var i=document.createElement('img');
+    i.src=v[1];i.alt='';
+    i.style.cssText='width:100%;height:auto;border-radius:10px';
+    box.insertBefore(i,h);
+  }
+  var a=document.createElement('a');
+  a.className='btn';a.href=v[0];
+  a.textContent='Read more';
+  box.appendChild(a);
+});
+})();
+</script>
 </body>
   <script>
 (function(){
