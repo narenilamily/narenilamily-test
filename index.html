@@ -68,6 +68,15 @@ header h1::after{content:"";display:block;width:140px;height:4px;margin:4px auto
 {{ p.content }}
 </article>
 {% endfor %}
+  <h2>तस्बिर संग्रह</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+{% for f in site.photos reversed %}
+<figure style="margin:0;text-align:center">
+<img src="{{ f.image | relative_url }}" alt="{{ f.title }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px">
+<figcaption style="font-size:14px">{{ f.title }}</figcaption>
+</figure>
+{% endfor %}
+</div>
   <h2>सम्पर्क</h2>
 <article style="text-align:center">
 <p>नयाँ सिर्जनाका लागि Facebook मा जोडिनुहोस्।</p>
