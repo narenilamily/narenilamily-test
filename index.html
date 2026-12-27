@@ -111,6 +111,14 @@ nav.querySelectorAll('a').forEach(function(a){
 </body>
   <script>
 (function(){
+var p=document.createElement('p');
+p.textContent='📅 '+new Date().toLocaleDateString(document.documentElement.lang==='ne'?'ne-NP-u-ca-gregory':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+p.style.cssText='margin:0 0 10px;font-size:15px;color:#ffd23f';
+document.querySelector('header').prepend(p);
+})();
+</script>
+  <script>
+(function(){
 var l=document.querySelector('header a');
 var br=l.nextElementSibling;
 if(br&&br.tagName==='BR')br.remove();
