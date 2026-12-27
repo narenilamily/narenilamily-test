@@ -85,6 +85,28 @@ document.querySelectorAll('main h2').forEach(function(h,i){
 });
 nav.querySelector('button').onclick=function(){nav.classList.toggle('open')};
 </script>
+  <script>
+(function(){
+var hs=Array.from(document.querySelectorAll('main h2'));
+function find(r){return hs.find(function(h){return r.test(h.textContent)})}
+var lit=find(/साहित्य|Literature/),com=find(/हास्य|Comedy/);
+if(lit&&com){
+  var n=com,next;
+  do{next=n.nextElementSibling;lit.parentNode.insertBefore(n,lit);n=next}while(n&&n.tagName!=='H2');
+  var a=document.querySelector('#menu a[href="#'+com.id+'"]'),b=document.querySelector('#menu a[href="#'+lit.id+'"]');
+  if(a&&b)b.parentNode.insertBefore(a,b);
+}
+var msg=document.documentElement.lang==='ne'?'छिट्टै आउँदैछ…':'Coming soon…';
+hs.forEach(function(h){
+  var e=h.nextElementSibling,has=false;
+  while(e&&e.tagName!=='H2'){
+    if(e.tagName==='ARTICLE'||e.querySelector('figure'))has=true;
+    e=e.nextElementSibling;
+  }
+  if(!has)h.insertAdjacentHTML('afterend','<p style="color:#777;text-align:center">'+msg+'</p>');
+});
+})();
+</script>
 </body>
   <script>
 (function(){
