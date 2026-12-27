@@ -23,3 +23,16 @@ collections:
     output: true
   photos:
     output: true
+defaults:
+  - scope: { path: "", type: literature_ne }
+    values: { layout: post }
+  - scope: { path: "", type: literature_en }
+    values: { layout: post }
+  - scope: { path: "", type: comedy_ne }
+    values: { layout: post }
+  - scope: { path: "", type: comedy_en }
+    values: { layout: post }
+  - scope: { path: "", type: projects_ne }
+    values: { layout: post }
+  - scope: { path: "", type: projects_en }
+    values: { layout: post }
