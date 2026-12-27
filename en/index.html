@@ -86,4 +86,21 @@ l.style.cssText='display:block;position:absolute;left:16px;top:12px;color:#f5b80
 document.getElementById('menu').appendChild(l);
 })();
 </script>
+  <style>
+header h1{font-size:60px;line-height:1.35;transform:rotate(-3deg)}
+header h1 span{display:block;color:#ffd23f;text-shadow:1px 1px 0 #e08a00,2px 2px 0 #d06000,3px 3px 0 #c8102e,4px 4px 0 #a00d24,5px 5px 0 #7a0a1c,8px 10px 12px rgba(0,0,0,.6)}
+header h1 span+span{color:#fff;font-size:54px;text-shadow:1px 1px 0 #cfd8ea,2px 2px 0 #9fb0d0,3px 3px 0 #1d4fa8,4px 4px 0 #0a2a66,5px 5px 0 #061a42,8px 10px 12px rgba(0,0,0,.6)}
+</style>
+<script>
+(function(){
+var h=document.querySelector('header h1');
+var words=h.textContent.trim().split(/\s+/);
+h.textContent='';
+words.forEach(function(w){
+  var s=document.createElement('span');
+  s.textContent=w;
+  h.appendChild(s);
+});
+})();
+</script>
 </html>
