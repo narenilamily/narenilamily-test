@@ -35,6 +35,7 @@ content:
     fields:
       - { name: title, label: शीर्षक, type: string, required: true }
       - { name: date, label: मिति, type: date }
+      - { name: image, label: तस्बिर, type: image }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: लेख, type: rich-text }
 
@@ -46,8 +47,10 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
+      - { name: image, label: Picture, type: image }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: Article, type: rich-text }
+
   - name: comedy_ne
     label: हास्यव्यङ्ग्य - नेपाली
     type: collection
@@ -57,19 +60,10 @@ content:
       - { name: title, label: शीर्षक, type: string, required: true }
       - { name: date, label: मिति, type: date }
       - { name: video_url, label: भिडियो लिंक, type: string }
+      - { name: image, label: तस्बिर, type: image }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: विवरण, type: rich-text }
 
-  - name: projects_ne
-    label: परियोजना - नेपाली
-    type: collection
-    path: _projects_ne
-    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
-    fields:
-      - { name: title, label: शीर्षक, type: string, required: true }
-      - { name: date, label: मिति, type: date }
-      - { name: published, label: Published, type: boolean, default: false }
-      - { name: body, label: विवरण, type: rich-text }
   - name: comedy_en
     label: Comedy - English
     type: collection
@@ -79,8 +73,21 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
       - { name: video_url, label: Video link, type: string }
+      - { name: image, label: Picture, type: image }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: Description, type: rich-text }
+
+  - name: projects_ne
+    label: परियोजना - नेपाली
+    type: collection
+    path: _projects_ne
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    fields:
+      - { name: title, label: शीर्षक, type: string, required: true }
+      - { name: date, label: मिति, type: date }
+      - { name: image, label: तस्बिर, type: image }
+      - { name: published, label: Published, type: boolean, default: false }
+      - { name: body, label: विवरण, type: rich-text }
 
   - name: projects_en
     label: Projects - English
@@ -90,8 +97,10 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
+      - { name: image, label: Picture, type: image }
       - { name: published, label: Published, type: boolean, default: false }
       - { name: body, label: Description, type: rich-text }
+
   - name: photos
     label: तस्बिर संग्रह
     type: collection
