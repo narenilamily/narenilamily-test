@@ -193,7 +193,7 @@ document.querySelectorAll('main article h3').forEach(function(h){
   var a=document.createElement('a');
   a.className='btn';a.href=v[0];
   a.textContent=ne?'पूरा पढ्नुहोस्':'Read more';
-  box.appendChild(a);
+  if(v[0].indexOf('/comedy_')<0)box.appendChild(a);
 });
 })();
 </script>
