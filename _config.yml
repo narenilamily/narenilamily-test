@@ -21,3 +21,5 @@ collections:
     output: true
   projects_en:
     output: true
+  photos:
+    output: true
