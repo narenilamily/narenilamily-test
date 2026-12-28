@@ -210,4 +210,43 @@ show();
 setInterval(show,1000);
 })();
 </script>
+  <script>
+(function(){
+var ne=document.documentElement.lang==='ne';
+var N=window.NepaliDate.default||window.NepaliDate;
+var target=Array.from(document.querySelectorAll('main h2')).find(function(h){return /सम्पर्क|Contact/.test(h.textContent)});
+var h=document.createElement('h2');
+h.id='conv';
+h.textContent=ne?'मिति रूपान्तरण':'Date Converter';
+var box=document.createElement('article');
+var months=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत'];
+if(!ne)months=['Baisakh','Jestha','Ashadh','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+var s='font-size:16px;padding:8px;margin:4px;max-width:100%';
+box.innerHTML='<p><b>AD → BS</b><br><input type="date" id="ad" style="'+s+'"></p><p id="r1"></p><p><b>BS → AD</b><br><input type="number" id="by" placeholder="2083" style="'+s+';width:80px"><select id="bm" style="'+s+'">'+months.map(function(m,i){return '<option value="'+i+'">'+m+'</option>'}).join('')+'</select><input type="number" id="bd" placeholder="'+(ne?'गते':'Day')+'" style="'+s+';width:60px"></p><p id="r2"></p>';
+target.before(h,box);
+var bad=ne?'मिति मिलेन':'Invalid date';
+function q(i){return box.querySelector('#'+i)}
+q('ad').onchange=function(){
+  try{
+    var p=this.value.split('-');
+    q('r1').textContent=new N(new Date(+p[0],p[1]-1,+p[2],12)).format('YYYY MMMM DD',ne?'np':'en');
+  }catch(e){q('r1').textContent=bad}
+};
+function back(){
+  var y=+q('by').value,m=+q('bm').value,d=+q('bd').value;
+  if(String(y).length<4||!d)return;
+  try{
+    var n=new N(y,m,d);
+    if(n.getDate()!==d||n.getMonth()!==m)throw 0;
+    q('r2').textContent=n.toJsDate().toLocaleDateString(ne?'ne-NP-u-ca-gregory':'en-GB',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+  }catch(e){q('r2').textContent=bad}
+}
+q('by').oninput=q('bm').onchange=q('bd').oninput=back;
+var menu=document.getElementById('menu');
+var a=document.createElement('a');
+a.href='#conv';a.textContent=h.textContent;
+a.onclick=function(){menu.classList.remove('open')};
+menu.insertBefore(a,menu.querySelector('a[href="#'+target.id+'"]'));
+})();
+</script>
 </html>
