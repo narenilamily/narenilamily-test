@@ -239,4 +239,28 @@ document.querySelector('main article').insertAdjacentHTML('beforeend','<p>📍 �
 header h1{transform:none;white-space:nowrap;font-size:min(11vw,52px)}
 header h1 span,header h1 span+span{display:inline-block;font-size:1em;margin:0 6px}
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.0/dist/nepali-date-converter.umd.js"></script>
+<script>
+(function(){
+var menu=document.getElementById('menu');
+var ne=document.documentElement.lang==='ne';
+document.querySelectorAll('header p').forEach(function(p){
+  if(p.textContent.indexOf('📅')===0)p.remove();
+});
+var box=document.createElement('div');
+box.style.cssText='position:absolute;top:6px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;line-height:1.5;text-align:center;white-space:nowrap;pointer-events:none';
+menu.appendChild(box);
+function show(){
+  var now=new Date(),date='';
+  try{
+    var s=now.toLocaleDateString('en-CA',{timeZone:'Asia/Kathmandu'}).split('-');
+    var N=window.NepaliDate.default||window.NepaliDate;
+    date=new N(new Date(+s[0],s[1]-1,+s[2],12)).format('YYYY MMMM DD',ne?'np':'en');
+  }catch(e){}
+  box.innerHTML=date+'<br>'+now.toLocaleTimeString(ne?'ne-NP':'en-US',{timeZone:'Asia/Kathmandu',hour:'numeric',minute:'2-digit',second:'2-digit'});
+}
+show();
+setInterval(show,1000);
+})();
+</script>
 </html>
