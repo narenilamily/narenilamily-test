@@ -386,4 +386,36 @@ a.onclick=function(){menu.classList.remove('open')};
 menu.insertBefore(a,menu.querySelector('a[href="#'+before.id+'"]'));
 })();
 </script>
+  <script>
+(function(){
+var ne=document.documentElement.lang==='ne';
+var before=document.getElementById('conv')||Array.from(document.querySelectorAll('main h2')).find(function(h){return /सम्पर्क|Contact/.test(h.textContent)});
+var h=document.createElement('h2');
+h.id='forex';h.textContent=ne?'विनिमय दर':'Exchange Rates';
+var box=document.createElement('article');
+box.style.textAlign='center';
+box.textContent='…';
+before.before(h,box);
+var menu=document.getElementById('menu');
+var a=document.createElement('a');
+a.href='#forex';a.textContent=h.textContent;
+a.onclick=function(){menu.classList.remove('open')};
+menu.insertBefore(a,menu.querySelector('a[href="#'+before.id+'"]'));
+function day(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10)}
+function fail(){box.innerHTML='<a href="https://www.nrb.org.np/forex/">'+(ne?'राष्ट्र बैंकमा दर हेर्नुहोस्':'View rates at Nepal Rastra Bank')+'</a>'}
+fetch('https://www.nrb.org.np/api/forex/v1/rates?page=1&per_page=10&from='+day(7)+'&to='+day(0))
+.then(function(r){return r.json()}).then(function(j){
+  var d=j.data.payload.sort(function(x,y){return x.date<y.date?1:-1})[0];
+  var want=['INR','USD','AED','QAR','SAR','MYR','KRW','JPY','EUR','GBP'];
+  var list=d.rates.filter(function(r){return want.indexOf(r.currency.iso3)>=0});
+  var rows=list.map(function(r){return '<tr><td>'+r.currency.unit+' '+r.currency.iso3+'</td><td>'+r.buy+'</td><td>'+r.sell+'</td></tr>'}).join('');
+  box.innerHTML='<table style="width:100%;border-collapse:collapse;line-height:2"><tr style="color:#c8102e"><th>'+(ne?'मुद्रा':'Currency')+'</th><th>'+(ne?'खरिद':'Buy')+'</th><th>'+(ne?'बिक्री':'Sell')+'</th></tr>'+rows+'</table><p><input type="number" id="fa" placeholder="'+(ne?'रकम':'Amount')+'" style="font-size:16px;padding:8px;width:45%"> <select id="fc" style="font-size:16px;padding:8px">'+list.map(function(r,i){return '<option value="'+i+'">'+r.currency.iso3+'</option>'}).join('')+'</select></p><p id="fr"></p><small>'+(ne?'स्रोत: नेपाल राष्ट्र बैंक, ':'Source: Nepal Rastra Bank, ')+d.date+'</small>';
+  function calc(){
+    var v=+box.querySelector('#fa').value,r=list[+box.querySelector('#fc').value];
+    box.querySelector('#fr').textContent=v?'≈ NPR '+(v*r.buy/r.currency.unit).toFixed(2)+(ne?' (खरिद दर)':' (buy rate)'):'';
+  }
+  box.querySelector('#fa').oninput=box.querySelector('#fc').onchange=calc;
+}).catch(fail);
+})();
+</script>
 </html>
