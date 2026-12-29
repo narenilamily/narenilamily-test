@@ -340,4 +340,50 @@ document.querySelectorAll('main article').forEach(function(box){
 });
 })();
 </script>
+  <script>
+(function(){
+var ne=document.documentElement.lang==='ne';
+var before=document.getElementById('conv')||Array.from(document.querySelectorAll('main h2')).find(function(h){return /सम्पर्क|Contact/.test(h.textContent)});
+var h=document.createElement('h2');
+h.id='weather';h.textContent=ne?'मौसम':'Weather';
+var box=document.createElement('article');
+box.style.textAlign='center';
+box.innerHTML='<input id="wq" placeholder="'+(ne?'ठाउँ (अंग्रेजीमा): Kathmandu':'Place name')+'" style="font-size:16px;padding:8px;width:65%"> <button id="wb" class="btn" style="border:0;font-size:15px">'+(ne?'खोज्नुहोस्':'Search')+'</button><div id="wr"></div><small><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></small>';
+before.before(h,box);
+var out=box.querySelector('#wr');
+function num(x){return Math.round(x).toLocaleString(ne?'ne-NP':'en-US')}
+function icon(c){return c===0?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':c<=86?'❄️':'⛈️'}
+function line(t){var p=document.createElement('p');p.textContent=t;out.appendChild(p)}
+function load(lat,lon,name){
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto')
+  .then(function(r){return r.json()}).then(function(w){
+    out.textContent='';
+    line('📍 '+name);
+    line(icon(w.current.weather_code)+' '+num(w.current.temperature_2m)+'°C');
+    var days=ne?['आज','भोलि','पर्सि']:['Today','Tomorrow','Day after'];
+    w.daily.time.forEach(function(t,i){
+      line(days[i]+': '+icon(w.daily.weather_code[i])+' '+num(w.daily.temperature_2m_min[i])+'° / '+num(w.daily.temperature_2m_max[i])+'°');
+    });
+  }).catch(fail);
+}
+function fail(){out.textContent='';line(ne?'मौसम भेटिएन। फेरि प्रयास गर्नुहोस्।':'Weather not found. Please try again.')}
+function search(){
+  var q=box.querySelector('#wq').value.trim();
+  if(!q)return;
+  fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q))
+  .then(function(r){return r.json()}).then(function(g){
+    var p=g.results[0];
+    load(p.latitude,p.longitude,p.name+', '+(p.country||''));
+  }).catch(fail);
+}
+box.querySelector('#wb').onclick=search;
+box.querySelector('#wq').onkeydown=function(e){if(e.key==='Enter')search()};
+load(26.91,87.93,ne?'इलाम':'Ilam');
+var menu=document.getElementById('menu');
+var a=document.createElement('a');
+a.href='#weather';a.textContent=h.textContent;
+a.onclick=function(){menu.classList.remove('open')};
+menu.insertBefore(a,menu.querySelector('a[href="#'+before.id+'"]'));
+})();
+</script>
 </html>
