@@ -326,4 +326,18 @@ document.querySelectorAll('main h2').forEach(function(h){
 });
 })();
 </script>
+  <script>
+(function(){
+document.querySelectorAll('main article').forEach(function(box){
+  var btn=Array.from(box.querySelectorAll('a.btn')).find(function(a){return /\/(literature|projects)_/.test(a.getAttribute('href'))});
+  if(!btn)return;
+  var d=document.createElement('div');
+  Array.from(box.childNodes).forEach(function(n){
+    if(n!==btn&&!/^(IMG|H3|SMALL)$/.test(n.nodeName))d.appendChild(n);
+  });
+  d.style.cssText='display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px';
+  box.insertBefore(d,btn);
+});
+})();
+</script>
 </html>
