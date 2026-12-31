@@ -42,4 +42,14 @@ document.getElementById('copy').onclick=function(){
 </script>
 <script data-goatcounter="https://narenilamily.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
+  <script>
+fetch('https://narenilamily.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
+.then(function(r){return r.json()})
+.then(function(d){
+  var p=document.createElement('p');
+  p.textContent='👁 '+d.count+(document.documentElement.lang==='ne'?' पटक हेरियो':' views');
+  document.querySelector('main h1').after(p);
+})
+.catch(function(){});
+</script>
 </html>
