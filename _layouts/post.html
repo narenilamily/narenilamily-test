@@ -47,7 +47,8 @@ var u=encodeURIComponent(location.href),t=encodeURIComponent(document.querySelec
 var box=document.createElement('div');
 box.innerHTML='<p><b>'+(document.documentElement.lang==='ne'?'सेयर गर्नुहोस्:':'Share:')+'</b></p>';
 [['Facebook','#1877f2','https://www.facebook.com/sharer/sharer.php?u='+u],
-['X','#000','https://x.com/intent/tweet?url='+u+'&text='+t],
+['Messenger','#a033ff','fb-messenger://share/?link='+u],
+ ['X','#000','https://x.com/intent/tweet?url='+u+'&text='+t],
 ['WhatsApp','#128c3e','https://wa.me/?text='+t+'%20'+u]].forEach(function(s){
   var a=document.createElement('a');
   a.textContent=s[0];a.href=s[2];a.target='_blank';a.rel='noopener';
